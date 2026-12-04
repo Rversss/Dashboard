@@ -24,6 +24,75 @@
        <h2>RIDHO DASHBOARD</h2>  
         <p>Welcome My Website</p>   
     </section>  
+
+    <section class="card background-editor-card">
+    <h2>Dashboard Background</h2>
+    <p>Atur tampilan latar dashboard kamu.</p>
+
+    <label for="bgType">Jenis Background</label>
+    <select id="bgType">
+        <option value="gradient">Gradient</option>
+        <option value="image">Foto</option>
+        <option value="video">Video</option>
+    </select>
+
+    <div id="bgFileGroup">
+        <label for="bgFile">Pilih Foto atau Video</label>
+        <input
+            type="file"
+            id="bgFile"
+            accept="image/*,video/mp4,video/webm"
+        >
+    </div>
+
+    <div id="bgGradientGroup">
+        <label for="bgGradient">Pilihan Gradient</label>
+        <select id="bgGradient">
+            <option value="crimson">Dark Crimson</option>
+            <option value="midnight">Midnight Blue</option>
+            <option value="purple">Purple Dream</option>
+            <option value="sunset">Sunset</option>
+        </select>
+    </div>
+
+    <div class="bg-editor-preview" id="bgEditorPreview">
+        <div class="bg-preview-text">
+            <strong>RIDHO DASHBOARD</strong>
+            <span>Preview Background</span>
+        </div>
+    </div>
+
+    <label for="bgPositionX">Posisi Horizontal</label>
+    <input type="range" id="bgPositionX"
+        min="0" max="100" value="50">
+
+    <label for="bgPositionY">Posisi Vertikal</label>
+    <input type="range" id="bgPositionY"
+        min="0" max="100" value="50">
+
+    <label for="bgZoom">Zoom</label>
+    <input type="range" id="bgZoom"
+        min="1" max="2" step="0.05" value="1">
+
+    <label for="bgBlur">Blur</label>
+    <input type="range" id="bgBlur"
+        min="0" max="12" value="0">
+
+    <label for="bgOverlay">Dark Overlay</label>
+    <input type="range" id="bgOverlay"
+        min="0" max="0.9" step="0.05" value="0.35">
+
+    <button type="button" id="saveDashboardBg">
+        Simpan Background
+    </button>
+
+    <button type="button" id="resetDashboardBg">
+        Reset Background
+    </button>
+
+    <p id="bgStatus">Background belum diubah.</p>
+</section>
+
     <section class="card clock-card">  
     <p class="card-label"> WAKTU SEKARANG</p>  
 
@@ -148,6 +217,7 @@
 
 
 <script src="script.js"></script>
+<script src="background.js"></script>
 
 </body>  
 </html>
