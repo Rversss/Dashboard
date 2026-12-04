@@ -1,0 +1,153 @@
+<!DOCTYPE html>  <html lang="id">  <head>  
+    <meta charset="UTF-8">  
+    <meta name ="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>AmbaBoard</title>  <link rel="stylesheet" href="style.css">
+
+</head>  
+<body>  <div class="container">  
+    <header>  
+        <h1>RF OFFICIAL</h1>  
+        <p>Versi 0.1</p> 
+    </header>  
+
+    <!-- PROFILE -->
+    <section class="card profile-card">
+        <img class="profile-avatar" src="profile.jpg" alt="Foto profil ridho_anaheim">
+        <div class="profile-info">
+            <p class="profile-label">PROFILE</p>
+            <h2>ridho_anaheim</h2>
+            <p class="profile-description">i hope our paths cross again</p>
+        </div>
+    </section>
+
+    <section class="card Welcome">  
+       <h2>RIDHO DASHBOARD</h2>  
+        <p>Welcome My Website</p>   
+    </section>  
+    <section class="card clock-card">  
+    <p class="card-label"> WAKTU SEKARANG</p>  
+
+    <h2 id="clock">00:00:00</h2>  
+
+    <p id="date">Memuat tanggal...</p>  
+    </section>  
+
+<!-- CALENDAR -->  
+ <section class="card calendar-card">  
+    <div class="calendar-header">  
+        <h2>Kalender</h2>  
+            <div class="calendar-navigation">  
+            <button id="prevMonth">&lt;</button>  
+            <span id="monthYear">Januari 2026</span>  
+            <button id="nextMonth">&gt;</button>  
+        </div>  
+    </div>  
+        <div class="calendar-grid" id="calendar">  
+            <!-- kalendar dibuat oleh JavaScript-->  
+        </div>  
+ </section>  
+
+<!-- NOTES -->
+<section class="card notes-card">
+  
+    <h2>My Notes 📝</h2>
+
+    <textarea id="noteInput"></textarea>
+    <button id="addNote">Keep Notes</button>
+  
+    <div id="notesList"></div>
+  
+</section>
+
+  <!-- TO-DO LIST -->
+<section class="card todo-card">
+    <h2>To-Do List ✅</h2>
+
+    <div class="todo-input-group">
+        <input type="text" id="todoInput"
+            placeholder="Tulis tugas baru...">
+
+        <button id="addTodo">Tambah</button>
+    </div>
+
+    <div id="todoList"></div>
+</section>
+
+    
+<!-- PUBLIC POSTS MANAGER -->
+<section class="card posts-manager-card">
+    <h2>My Posts 📸</h2>
+    <p class="posts-description">
+        Bagikan momen dan ceritamu.
+    </p>
+
+    <form id="postForm">
+        <label for="postImage">Pilih Foto</label>
+        <input
+            type="file"
+            id="postImage"
+            accept="image/*"
+            required
+        >
+
+        
+<!-- PHOTO CROP EDITOR -->
+<div id="cropEditor" class="crop-editor" hidden>
+    <label for="cropRatio">Rasio Foto</label>
+
+    <select id="cropRatio">
+        <option value="1:1">1:1 - Square</option>
+        <option value="4:5">4:5 - Portrait</option>
+        <option value="16:9">16:9 - Landscape</option>
+    </select>
+
+        <p class="crop-instruction">
+            Geser foto untuk mengatur posisi dan gunakan slider untuk zoom.
+        </p>
+
+        <canvas id="cropCanvas"></canvas>
+
+        <label for="cropZoom">Zoom Foto</label>
+        <input
+            type="range"
+            id="cropZoom"
+            min="1"
+            max="3"
+            step="0.05"
+            value="1"
+        >
+
+        <button type="button" id="applyCrop">
+            Terapkan Crop
+        </button>
+
+        <p id="cropStatus"></p>
+    </div>
+
+
+        <label for="postCaption">Caption</label>
+        <textarea
+            id="postCaption"
+            placeholder="Ceritakan sesuatu..."
+            required
+        ></textarea>
+
+        <label for="postVisibility">Visibilitas</label>
+        <select id="postVisibility">
+            <option value="public">🌐 Public</option>
+            <option value="private">🔒 Private</option>
+        </select>
+
+        <button type="submit" id="publishPost">
+            Publish Post
+        </button>
+    </form>
+
+    <div id="ownerPostsList"></div>
+</section>
+
+
+<script src="script.js"></script>
+
+</body>  
+</html>
