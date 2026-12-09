@@ -1450,3 +1450,48 @@ header h1 {
     filter: blur(var(--bg-blur, 0px)) !important;
     transition: none !important;
 }
+
+/* =========================
+   RF OFFICIAL - ANIMATION LIBRARIES
+   GSAP handles scroll reveals; Motion handles small interactions.
+========================= */
+
+/* When GSAP is available, it owns the entrance animation of cards/header. */
+html.rf-motion-ready .card,
+html.rf-motion-ready header {
+    animation: none;
+}
+
+/* Lenis recommended base styles */
+html.lenis,
+html.lenis body {
+    height: auto;
+}
+
+html.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+
+html.lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+}
+
+html.lenis.lenis-stopped {
+    overflow: hidden;
+}
+
+/* Motion-ready elements should not flash before their JS animation begins. */
+.rf-motion-target {
+    will-change: opacity, transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.lenis,
+    html.lenis body {
+        scroll-behavior: auto !important;
+    }
+
+    .rf-motion-target {
+        will-change: auto;
+    }
+}
