@@ -1495,3 +1495,11 @@ html.lenis.lenis-stopped {
         will-change: auto;
     }
 }
+
+
+/* GSAP owns entrance animation on elements marked by animations.js.
+   Disable the older CSS fade-up animation on those elements to avoid conflicts. */
+header.rf-motion-target,
+.card.rf-motion-target {
+    animation: none !important;
+}
